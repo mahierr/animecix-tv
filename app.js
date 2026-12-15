@@ -3,10 +3,18 @@ var errorBox = document.getElementById("error-box");
 var targetLabel = document.getElementById("target-label");
 var retryBtn = document.getElementById("retry-btn");
 
-function showError() {
+function showError(msg) {
   loadingBox.style.display = "none";
   errorBox.style.display = "block";
+  if (msg) {
+    var p = errorBox.querySelector("p");
+    if (p) p.textContent = msg;
+  }
   retryBtn.focus();
+}
+
+function openInWebView() {
+  window.location.replace(CONFIG.TARGET_URL);
 }
 
 function launchPortal() {
@@ -14,29 +22,29 @@ function launchPortal() {
   loadingBox.style.display = "block";
   targetLabel.textContent = CONFIG.TARGET_URL;
 
-  var done = false;
-  var timer = setTimeout(function () {
-    if (!done) {
-      done = true;
-      showError();
+  try {
+    if (typeof tizen !== "undefined" && tizen.application) {
+      var appControl = new tizen.ApplicationControl(
+        "http://tizen.org/appcontrol/operation/view",
+        CONFIG.TARGET_URL
+      );
+      tizen.application.launchAppControl(
+        appControl,
+        "org.tizen.browser",
+        function () {
+          targetLabel.textContent = "Tarayicida acildi.";
+        },
+        function () {
+          openInWebView();
+        }
+      );
+      return;
     }
-  }, CONFIG.TIMEOUT_MS);
+  } catch (e) {
+    // WebView fallback
+  }
 
-  fetch(CONFIG.TARGET_URL, { mode: "no-cors", cache: "no-store" })
-    .then(function () {
-      if (!done) {
-        done = true;
-        clearTimeout(timer);
-        window.location.replace(CONFIG.TARGET_URL);
-      }
-    })
-    .catch(function () {
-      if (!done) {
-        done = true;
-        clearTimeout(timer);
-        showError();
-      }
-    });
+  openInWebView();
 }
 
 document.addEventListener("keydown", function (e) {
