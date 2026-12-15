@@ -1,0 +1,8 @@
+{
+  "name": "animecix-tizenbrew",
+  "version": "1.0.0",
+  "description": "AnimeciX TV Portal for TizenBrew",
+  "packageType": "app",
+  "appName": "AnimeciX",
+  "appPath": "index.html"
+}
