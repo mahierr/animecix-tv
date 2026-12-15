@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AnimeciX TV</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #0b0d12;
+      color: #ffffff;
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      padding: 24px;
+    }
+    .loader {
+      width: 48px;
+      height: 48px;
+      border: 4px solid #262b38;
+      border-top-color: #ff4757;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      margin-bottom: 20px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    h1 { font-size: 26px; margin-bottom: 10px; }
+    p { font-size: 16px; color: #a4b0be; max-width: 520px; line-height: 1.5; }
+    button {
+      margin-top: 22px;
+      padding: 12px 28px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #fff;
+      background: #ff4757;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:focus { outline: 3px solid #ffffff; }
+    #error-box { display: none; }
+  </style>
+</head>
+<body>
+  <div id="loading-box">
+    <div class="loader"></div>
+    <h1>AnimeciX Açılıyor...</h1>
+    <p id="target-label"></p>
+  </div>
+
+  <div id="error-box">
+    <h1>Bağlantı Kurulamadı</h1>
+    <p>Siteye erişilemiyor veya DNS engeli var. TV ağ ayarlarından DNS'i 1.1.1.1 yapıp tekrar dene.</p>
+    <button id="retry-btn" autofocus onclick="launchPortal()">Tekrar Dene</button>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
